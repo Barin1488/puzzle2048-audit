@@ -27,10 +27,6 @@ import java.io.ByteArrayOutputStream
 import java.util.*
 import javax.crypto.spec.SecretKeySpec
 
-/**
- * Редактор фото: добавление текста перед сохранением.
- * Получает сырые байты JPEG через статический буфер (не через Intent — слишком большой).
- */
 class PhotoEditorActivity : AppCompatActivity() {
 
     companion object {
@@ -52,10 +48,9 @@ class PhotoEditorActivity : AppCompatActivity() {
     private var userTextInput: EditText? = null
     private var descriptionInput: EditText? = null
     private var selectedColor = Color.WHITE
-    private var textYPosition = 1.0f  // 0.0=top, 1.0=bottom
+    private var textYPosition = 1.0f
     private var textSizeFactor = 0.05f
 
-    // Debounce для обновления превью (300мс)
     private val debounceHandler = Handler(Looper.getMainLooper())
     private var debounceRunnable: Runnable? = null
 
@@ -64,16 +59,13 @@ class PhotoEditorActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        // FLAG_SECURE: запрет скриншотов и показа в Recent Apps
         if (!BuildConfig.IS_DEMO) {
             window.setFlags(WindowManager.LayoutParams.FLAG_SECURE, WindowManager.LayoutParams.FLAG_SECURE)
         }
 
-        // Берём ключ из App-кэша
         masterKey = App.cachedMasterKey
         password = App.cachedPassword
         if (masterKey == null) {
-            // Fallback: из Intent
             val pw = intent.getStringExtra(EXTRA_PASSWORD)
             if (pw != null) {
                 val crypto = CryptoManager(this)
@@ -86,7 +78,6 @@ class PhotoEditorActivity : AppCompatActivity() {
         originalBytes = pendingPhotoBytes
         if (originalBytes == null) { finish(); return }
 
-        // Загрузить настройки по умолчанию
         loadDefaults()
         buildUI()
     }
@@ -117,7 +108,6 @@ class PhotoEditorActivity : AppCompatActivity() {
             setPadding(24, 20, 24, 28)
         }
 
-        // === Превью ===
         previewImageView = ImageView(this).apply {
             scaleType = ImageView.ScaleType.FIT_CENTER
             adjustViewBounds = true
@@ -137,7 +127,6 @@ class PhotoEditorActivity : AppCompatActivity() {
         ))
         root.addView(previewContainer)
 
-        // === Описание (не отображается на фото) ===
         val descLabel = TextView(this).apply {
             text = getString(R.string.photo_description_label)
             setTextColor(resources.getColor(R.color.vault_text_muted, theme))
@@ -165,7 +154,6 @@ class PhotoEditorActivity : AppCompatActivity() {
             ViewGroup.LayoutParams.WRAP_CONTENT
         ).apply { bottomMargin = 12 })
 
-        // === Текст на фото ===
         val defaultText = getDefaultText()
         userTextInput = EditText(this).apply {
             hint = getString(R.string.photo_overlay_hint)

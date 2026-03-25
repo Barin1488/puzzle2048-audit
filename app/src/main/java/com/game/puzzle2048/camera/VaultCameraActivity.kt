@@ -37,17 +37,6 @@ import java.util.concurrent.Executors
 import javax.crypto.spec.SecretKeySpec
 import kotlin.coroutines.resume
 
-/**
- * Камера хранилища.
- * Захват фото → обработка в памяти → шифрование → сохранение.
- * Фото НИКОГДА не сохраняется на диск в открытом виде.
- *
- * Улучшения:
- * - GPS: requestLocationUpdates с таймаутом, coarse fallback
- * - Переключение передняя/задняя камера
- * - Вспышка: OFF → ON → AUTO
- * - Авто-блокировка 5 мин
- */
 class VaultCameraActivity : AppCompatActivity() {
 
     companion object {
@@ -64,13 +53,8 @@ class VaultCameraActivity : AppCompatActivity() {
     private var currentLocation: Location? = null
     private var cameraProvider: ProcessCameraProvider? = null
 
-    // Переключение камеры
     private var useFrontCamera = false
-
-    // Вспышка: 0=OFF, 1=ON, 2=AUTO
     private var flashMode = ImageCapture.FLASH_MODE_OFF
-
-    // GPS
     private var locationCallback: LocationCallback? = null
     private var gpsStatusView: TextView? = null
     private var locationWarmupJob: Job? = null
@@ -102,7 +86,6 @@ class VaultCameraActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        // FLAG_SECURE: запрет скриншотов и показа в Recent Apps
         if (!BuildConfig.IS_DEMO) {
             window.setFlags(WindowManager.LayoutParams.FLAG_SECURE, WindowManager.LayoutParams.FLAG_SECURE)
         }
@@ -116,7 +99,6 @@ class VaultCameraActivity : AppCompatActivity() {
         currentLocation = LocationWarmupManager.getPreciseLocation() ?: LocationWarmupManager.getLatestLocation()
         updateGpsStatus(currentLocation)
 
-        // Мастер-ключ из App кэша (или из Intent для совместимости)
         masterKey = App.cachedMasterKey
         if (masterKey == null) {
             val password = intent.getStringExtra(EXTRA_PASSWORD)
@@ -132,30 +114,25 @@ class VaultCameraActivity : AppCompatActivity() {
             return
         }
 
-        // Запрашиваем разрешения
         permissionLauncher.launch(arrayOf(
             Manifest.permission.CAMERA,
             Manifest.permission.ACCESS_FINE_LOCATION,
             Manifest.permission.ACCESS_COARSE_LOCATION
         ))
 
-        // Кнопка съёмки
         findViewById<android.view.View>(R.id.btnCapture).setOnClickListener {
             takePhoto()
         }
 
-        // Кнопка закрыть
         findViewById<android.view.View>(R.id.btnClose).setOnClickListener {
             finish()
         }
 
-        // Кнопка переключения камеры
         findViewById<ImageButton>(R.id.btnFlipCamera).setOnClickListener {
             useFrontCamera = !useFrontCamera
             startCamera()
         }
 
-        // Кнопка вспышки
         findViewById<ImageButton>(R.id.btnFlash).setOnClickListener {
             toggleFlash()
         }

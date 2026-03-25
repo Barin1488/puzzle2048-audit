@@ -20,10 +20,6 @@ import com.google.android.material.bottomnavigation.BottomNavigationView
 import kotlinx.coroutines.*
 import javax.crypto.spec.SecretKeySpec
 
-/**
- * Экран хранилища: 3 вкладки (Камера, МК, Заметки).
- * Хостит фрагменты через BottomNavigationView.
- */
 class VaultActivity : AppCompatActivity(), VaultCameraHost, VaultInboxHost, VaultNotesHost {
 
     companion object {
@@ -51,7 +47,6 @@ class VaultActivity : AppCompatActivity(), VaultCameraHost, VaultInboxHost, Vaul
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        // FLAG_SECURE: запрет скриншотов
         if (!BuildConfig.IS_DEMO) {
             window.setFlags(WindowManager.LayoutParams.FLAG_SECURE, WindowManager.LayoutParams.FLAG_SECURE)
         }
@@ -86,17 +81,14 @@ class VaultActivity : AppCompatActivity(), VaultCameraHost, VaultInboxHost, Vaul
     }
 
     private fun setupUI() {
-        // Кнопка назад
         findViewById<View>(R.id.btnBack).setOnClickListener {
             finish()
         }
 
-        // Кнопка настроек
         findViewById<View>(R.id.btnSettings).setOnClickListener {
             startActivity(Intent(this, SettingsActivity::class.java))
         }
 
-        // Нижняя навигация
         bottomNav = findViewById(R.id.bottomNav)
         bottomNav.setOnItemSelectedListener { item ->
             when (item.itemId) {
@@ -114,7 +106,6 @@ class VaultActivity : AppCompatActivity(), VaultCameraHost, VaultInboxHost, Vaul
             .commit()
     }
 
-    /** Авто-блокировка: сброс таймера при любом касании */
     override fun dispatchTouchEvent(ev: MotionEvent?): Boolean {
         App.resetAutoLockTimer()
         return super.dispatchTouchEvent(ev)
