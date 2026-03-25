@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Grid background -->
+    <path
+        android:fillColor="#BBADA0"
+        android:pathData="M24,24h60v60h-60z"/>
+
+    <!-- 2 -->
+    <path
+        android:fillColor="#EEE4DA"
+        android:pathData="M27,27h12v12h-12z"/>
+    <!-- 0 -->
+    <path
+        android:fillColor="#EDE0C8"
+        android:pathData="M42,27h12v12h-12z"/>
+    <!-- 4 -->
+    <path
+        android:fillColor="#F2B179"
+        android:pathData="M57,27h12v12h-12z"/>
+    <!-- 8 -->
+    <path
+        android:fillColor="#F59563"
+        android:pathData="M27,42h12v12h-12z"/>
+
+    <!-- Tile colors -->
+    <path
+        android:fillColor="#F67C5F"
+        android:pathData="M42,42h12v12h-12z"/>
+    <path
+        android:fillColor="#F65E3B"
+        android:pathData="M57,42h12v12h-12z"/>
+    <path
+        android:fillColor="#EDCF72"
+        android:pathData="M27,57h12v12h-12z"/>
+    <path
+        android:fillColor="#EDC850"
+        android:pathData="M42,57h12v12h-12z"/>
+    <path
+        android:fillColor="#EDC22E"
+        android:pathData="M57,57h12v12h-12z"/>
+
+    <!-- "2048" text hint -->
+    <path
+        android:fillColor="#776E65"
+        android:pathData="M35,35l2,-4l4,0l-3,4zM48,35l0,-4l0,4zM63,31l-2,4l2,0l0,-4z"/>
+</vector>

@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <PreferenceCategory android:title="Telegram">
+        <Preference
+            android:key="telegram_credentials"
+            android:icon="@drawable/ic_settings"
+            android:summary="Настроить Bot Token и Chat ID"
+            android:title="Подключение" />
+        <Preference
+            android:key="telegram_test"
+            android:summary="Проверить токен и отправить тестовое сообщение"
+            android:title="Тест подключения" />
+        <Preference
+            android:key="telegram_offset_reset"
+            android:summary="Сбросить позицию чтения команд бота"
+            android:title="Сбросить offset" />
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="Доставка">
+        <ListPreference
+            android:defaultValue="telegram_direct"
+            android:entries="@array/pref_delivery_mode_entries"
+            android:entryValues="@array/pref_delivery_mode_values"
+            android:key="delivery_mode"
+            android:title="Режим доставки"
+            app:useSimpleSummaryProvider="true" />
+        <Preference
+            android:key="imgbb_api_key"
+            android:summary="Ключ ImgBB для отправки ссылкой"
+            android:title="ImgBB API key" />
+        <ListPreference
+            android:defaultValue="keep_always"
+            android:entries="@array/pref_delete_policy_entries"
+            android:entryValues="@array/pref_delete_policy_values"
+            android:key="delete_policy"
+            android:title="Политика удаления"
+            app:useSimpleSummaryProvider="true" />
+        <SwitchPreferenceCompat
+            android:defaultValue="true"
+            android:key="delivery_vibrate"
+            android:summary="Два коротких импульса после успешной доставки"
+            android:title="Вибрация при доставке" />
+        <SeekBarPreference
+            android:defaultValue="95"
+            android:key="send_quality"
+            android:max="95"
+            android:min="30"
+            app:showSeekBarValue="true"
+            android:title="Качество JPEG" />
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="Фото">
+        <Preference
+            android:key="default_text"
+            android:summary="Текст, который подставляется в редактор фото"
+            android:title="Текст по умолчанию" />
+        <ListPreference
+            android:defaultValue="medium"
+            android:entries="@array/pref_text_size_entries"
+            android:entryValues="@array/pref_text_size_values"
+            android:key="default_text_size"
+            android:title="Размер текста"
+            app:useSimpleSummaryProvider="true" />
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="Безопасность">
+        <Preference
+            android:key="stats"
+            android:selectable="false"
+            android:summary="Загрузка статистики"
+            android:title="Статистика" />
+        <Preference
+            android:key="combo_rule"
+            android:summary="Настроить плитку и количество для входа"
+            android:title="Секретная комбинация" />
+        <Preference
+            android:key="change_password"
+            android:summary="Перешифровать содержимое новым паролем"
+            android:title="Сменить пароль" />
+        <SwitchPreferenceCompat
+            android:defaultValue="false"
+            android:key="biometric_enabled"
+            android:summary="Быстрый вход после первого ручного ввода"
+            android:title="Биометрия" />
+        <ListPreference
+            android:defaultValue="5"
+            android:entries="@array/pref_auto_lock_entries"
+            android:entryValues="@array/pref_auto_lock_values"
+            android:key="auto_lock_minutes"
+            android:title="Авто-блокировка"
+            app:useSimpleSummaryProvider="true" />
+        <ListPreference
+            android:defaultValue="0"
+            android:entries="@array/pref_self_destruct_entries"
+            android:entryValues="@array/pref_self_destruct_values"
+            android:key="self_destruct_days"
+            android:title="Самоуничтожение"
+            app:useSimpleSummaryProvider="true" />
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="Аварийные действия">
+        <Preference
+            android:key="clear_vault"
+            android:summary="Полностью очистить хранилище и служебные файлы"
+            android:title="Выполнить panic wipe" />
+    </PreferenceCategory>
+
+    <PreferenceCategory android:title="Информация">
+        <Preference
+            android:key="author_info"
+            android:summary="Данные автора проекта"
+            android:title="Об авторе" />
+        <Preference
+            android:key="audit_info"
+            android:summary="Что именно стоит проверить при аудите"
+            android:title="Аудит" />
+    </PreferenceCategory>
+
+</PreferenceScreen>

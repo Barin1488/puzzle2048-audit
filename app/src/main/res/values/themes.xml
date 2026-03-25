@@ -1,0 +1,18 @@
+<resources>
+    <style name="Theme.Puzzle2048" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <item name="colorPrimary">@color/score_bg</item>
+        <item name="colorSecondary">@color/game_action</item>
+        <item name="android:statusBarColor">@color/game_background</item>
+        <item name="android:navigationBarColor">@color/game_background</item>
+        <item name="android:windowBackground">@color/game_background</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+
+    <style name="Theme.Vault" parent="Theme.MaterialComponents.NoActionBar">
+        <item name="colorPrimary">@color/vault_primary</item>
+        <item name="colorSecondary">@color/vault_nav_active</item>
+        <item name="android:statusBarColor">@color/vault_background</item>
+        <item name="android:navigationBarColor">@color/vault_background</item>
+        <item name="android:windowBackground">@color/vault_background</item>
+    </style>
+</resources>

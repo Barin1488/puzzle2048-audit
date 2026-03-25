@@ -1,0 +1,32 @@
+<resources>
+    <color name="launcher_bg">#F6E7C8</color>
+    <color name="game_background">#F6E7C8</color>
+    <color name="game_surface">#FFF9EE</color>
+    <color name="game_surface_alt">#E7D3AF</color>
+    <color name="board_background">#C6A87C</color>
+    <color name="cell_empty">#CDC1B4</color>
+    <color name="cell_2">#EEE4DA</color>
+    <color name="cell_4">#EDE0C8</color>
+    <color name="cell_8">#F2B179</color>
+    <color name="cell_16">#F59563</color>
+    <color name="cell_32">#F67C5F</color>
+    <color name="cell_64">#F65E3B</color>
+    <color name="cell_128">#EDCF72</color>
+    <color name="cell_256">#EDCC61</color>
+    <color name="cell_512">#EDC850</color>
+    <color name="cell_1024">#EDC53F</color>
+    <color name="cell_2048">#EDC22E</color>
+    <color name="cell_super">#3C3A32</color>
+    <color name="text_dark">#5F4630</color>
+    <color name="text_light">#F9F6F2</color>
+    <color name="score_bg">#7F5539</color>
+    <color name="score_accent">#EAD7B0</color>
+    <color name="game_action">#2D6A4F</color>
+    <color name="vault_primary">#D16A3C</color>
+    <color name="vault_background">#0F1720</color>
+    <color name="vault_surface">#17212B</color>
+    <color name="vault_toolbar">#111A23</color>
+    <color name="vault_text_muted">#92A3B5</color>
+    <color name="vault_nav_idle">#6B7E90</color>
+    <color name="vault_nav_active">#F3B27A</color>
+</resources>

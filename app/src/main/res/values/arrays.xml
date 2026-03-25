@@ -1,0 +1,67 @@
+<resources>
+    <string-array name="pref_delivery_mode_entries">
+        <item>Напрямую в Telegram</item>
+        <item>Через ImgBB ссылкой</item>
+    </string-array>
+
+    <string-array name="pref_delivery_mode_values">
+        <item>telegram_direct</item>
+        <item>imgbb_link</item>
+    </string-array>
+
+    <string-array name="pref_delete_policy_entries">
+        <item>Не удалять</item>
+        <item>После доставки</item>
+        <item>Хранить 7 дней</item>
+        <item>Хранить 30 дней</item>
+    </string-array>
+
+    <string-array name="pref_delete_policy_values">
+        <item>keep_always</item>
+        <item>after_delivery</item>
+        <item>keep_7_days</item>
+        <item>keep_30_days</item>
+    </string-array>
+
+    <string-array name="pref_text_size_entries">
+        <item>Маленький</item>
+        <item>Средний</item>
+        <item>Большой</item>
+    </string-array>
+
+    <string-array name="pref_text_size_values">
+        <item>small</item>
+        <item>medium</item>
+        <item>large</item>
+    </string-array>
+
+    <string-array name="pref_auto_lock_entries">
+        <item>1 минута</item>
+        <item>2 минуты</item>
+        <item>5 минут</item>
+        <item>10 минут</item>
+        <item>30 минут</item>
+    </string-array>
+
+    <string-array name="pref_auto_lock_values">
+        <item>1</item>
+        <item>2</item>
+        <item>5</item>
+        <item>10</item>
+        <item>30</item>
+    </string-array>
+
+    <string-array name="pref_self_destruct_entries">
+        <item>Отключено</item>
+        <item>7 дней</item>
+        <item>30 дней</item>
+        <item>90 дней</item>
+    </string-array>
+
+    <string-array name="pref_self_destruct_values">
+        <item>0</item>
+        <item>7</item>
+        <item>30</item>
+        <item>90</item>
+    </string-array>
+</resources>
